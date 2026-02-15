@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Slideshow</title>
+  <style>
+    /* Optional: center images and add smooth fade */
+    .mySlides {
+      display: none;
+      width: 100%;
+      max-height: 70%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide Show -->
+  <section>
+    <img class="mySlides" src="pic1.jpg" alt="Slide 1">
+    <img class="mySlides" src="pic2.jpg" alt="Slide 2">
+    <img class="mySlides" src="pic3.jpg" alt="Slide 3">
+    <img class="mySlides" src="pic4.jpg" alt="Slide 4">
+  </section>
+
+  <script>
+    // Automatic Slideshow - change image every 3 seconds
+    let myIndex = 0;
+
+    function carousel() {
+      const slides = document.getElementsByClassName("mySlides");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      myIndex++;
+      if (myIndex > slides.length) { myIndex = 1; }
+      slides[myIndex - 1].style.display = "block";
+      setTimeout(carousel, 3000); // Change image every 3 seconds
+    }
+
+    carousel(); // Start the slideshow
+  </script>
+
+</body>
+</html>
